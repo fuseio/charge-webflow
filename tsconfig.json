@@ -3,6 +3,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "baseUrl": "./",
+    "moduleResolution": "bundler",
     "paths": {
       "$utils/*": ["src/utils/*"]
     },

@@ -62,7 +62,7 @@ function animateNavbarDesktop() {
         !relatedTarget.classList.contains('nav_menu-button') &&
         !relatedTarget.classList.contains('nav_items'))
     ) {
-      hideTimeout = setTimeout(() => {
+      hideTimeout = window.setTimeout(() => {
         hideNavItem(activeNavItem);
       }, 100);
     }

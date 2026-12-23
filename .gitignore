@@ -27,3 +27,20 @@ typings/
 
 # Production files
 dist
+
+
+# Astro
+.astro/
+.vercel/
+
+# Built from src/ by bin/build.js
+public/index.js
+public/home.js
+public/*.js.map
+
+# Webflow importer download cache
+.webflow-cache/
+
+# Playwright
+test-results/
+playwright-report/

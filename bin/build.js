@@ -3,7 +3,8 @@ import { readdirSync } from 'fs';
 import { join, sep } from 'path';
 
 // Config output
-const BUILD_DIRECTORY = 'dist';
+// Written into public/, so the site serves them at /index.js and /home.js.
+const BUILD_DIRECTORY = 'public';
 const PRODUCTION = process.env.NODE_ENV === 'production';
 
 // Config entrypoint files
@@ -63,7 +64,13 @@ function logServedFiles() {
     return files.flat();
   };
 
-  const files = getFiles(BUILD_DIRECTORY);
+  // public/ also holds the site's static files: list only what esbuild builds.
+  const built = new Set(
+    ENTRY_POINTS.map((entry) => entry.replace(/^src\//, '').replace(/\.ts$/, '.js'))
+  );
+  const files = getFiles(BUILD_DIRECTORY).filter((file) =>
+    built.has(file.split(sep).slice(1).join('/'))
+  );
 
   const filesInfo = files
     .map((file) => {
