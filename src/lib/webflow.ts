@@ -32,9 +32,8 @@ export function isEmpty(value: unknown) {
 
 /** Webflow marks links to the page being viewed with w--current. */
 export function currentMatcher(pathname: string) {
-  // With build.format 'file' the path is /pricing.html (and /index.html).
-  const path = pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
-  const here = path.replace(/\/$/, '') || '/';
+  // With build.format 'file' a static build sees /page.html as the pathname.
+  const here = pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
   return (href: string) => {
     if (!href || href.startsWith('#') || /^[a-z]+:/i.test(href)) return false;
     const target = href.split(/[?#]/)[0].replace(/\/$/, '') || '/';
